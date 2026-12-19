@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<meta name="description" content="نبض صغير — مرجع تفاعلي لطلاب تمريض الأطفال: علامات حيوية، نمو وتطور، تطعيمات مصر، حاسبات تمريضية، خطط رعاية واختبارات."/>
+<link rel="icon" href="data:,"/>
+<title>نبض صغير — تمريض الأطفال</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#073b4c;--navy2:#052a38;--teal:#0e9aa7;--cyan:#22c3d6;--coral:#ff6b6b;--coral2:#ff8e72;--bg:#eef7f8;--card:#ffffff;--ink:#12303c;--muted:#5b7a86;--line:#d7e9ec;--soft:#e2f3f5;--gold:#ffb703;--green:#1fa97a;--shadow:0 10px 30px rgba(7,59,76,.10)}
+body.dark{--bg:#06222e;--card:#0b3546;--ink:#e8f6f8;--muted:#a8c8d0;--line:#164a5e;--soft:#0e4257;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Tajawal,Cairo,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:Cairo,sans-serif;line-height:1.35;margin:0}
+button,input,select{font:inherit;min-height:40px}
+button{cursor:pointer}
+.wrap{max-width:1120px;margin:auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:50;background:rgba(5,42,56,.96);color:#fff;backdrop-filter:blur(8px)}
+.navin{display:flex;align-items:center;gap:10px;padding:10px 0}
+.logo{display:flex;align-items:center;gap:9px;font-family:Cairo;font-weight:900;font-size:20px;white-space:nowrap}
+.logo i{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--coral),var(--coral2));display:grid;place-items:center;font-style:normal}
+.navlinks{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{color:#cfeef2;text-decoration:none;padding:8px 11px;border-radius:999px;white-space:nowrap;font-weight:700;font-size:14px}
+.navlinks a:hover{background:rgba(255,255,255,.12);color:#fff}
+.theme{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;white-space:nowrap}
+.hero{background:radial-gradient(700px 380px at 85% -10%,rgba(34,195,214,.45),transparent 60%),radial-gradient(600px 360px at 0% 110%,rgba(255,107,107,.35),transparent 60%),linear-gradient(150deg,var(--navy2),var(--navy) 55%,#0a5a6e);color:#fff;padding:44px 0 40px;overflow:hidden}
+.hero h1{font-size:clamp(38px,7vw,64px);font-weight:900}
+.hero h1 span{color:var(--coral2)}
+.hero p.lead{color:#cfeef2;font-size:clamp(16px,2.4vw,20px);max-width:680px;margin:12px 0 22px}
+.ages{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.age{border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.07);color:#fff;border-radius:999px;padding:9px 16px;font-weight:800}
+.age.on{background:var(--coral);border-color:var(--coral);box-shadow:0 8px 20px rgba(255,107,107,.4)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:16px}
+.stat small{color:#a9dde6;font-weight:700;display:block}
+.stat b{font-family:Cairo;font-size:clamp(19px,3.4vw,28px);display:block;direction:rtl}
+.stat span{color:#cfeef2;font-size:13px}
+.ecgbox{margin-top:16px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:10px 14px}
+.ecgbox small{color:#8fe3ef;font-weight:800}
+svg.ecg{width:100%;height:72px;display:block}
+.ecg polyline{fill:none;stroke:#3ee6c4;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(62,230,196,.8))}
+section{padding:38px 0 6px}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sec-head .ic{width:46px;height:46px;flex:0 0 46px;border-radius:15px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,var(--teal),var(--cyan));color:#fff}
+.sec-head.coral .ic{background:linear-gradient(135deg,var(--coral),var(--coral2))}
+.sec-head h2{font-size:clamp(23px,4vw,32px);font-weight:900}
+.sec-head p{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p,.card li{color:var(--muted)}
+.card ul{margin:6px 0;padding-inline-start:20px}
+.tag{display:inline-block;background:var(--soft);color:var(--teal);font-weight:800;border-radius:999px;padding:2px 12px;font-size:13px;margin-bottom:8px}
+body.dark .tag{color:var(--cyan)}
+.index{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.index a{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 12px;text-decoration:none;color:var(--ink);font-weight:800;text-align:center;box-shadow:var(--shadow)}
+.index a span{display:block;font-size:24px;margin-bottom:4px}
+.index a:hover{border-color:var(--teal)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tab{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 18px;font-weight:800}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+body.dark .tab.on{background:var(--teal);border-color:var(--teal)}
+label{font-weight:800;display:block;margin:12px 0 5px}
+input,select{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:10px 14px;background:var(--card);color:var(--ink)}
+.btn{background:linear-gradient(135deg,var(--coral),var(--coral2));color:#fff;border:0;border-radius:999px;padding:11px 26px;font-weight:900;margin-top:16px;box-shadow:0 8px 20px rgba(255,107,107,.35)}
+.btn.teal{background:linear-gradient(135deg,var(--teal),var(--cyan));box-shadow:0 8px 20px rgba(14,154,167,.35)}
+.result{margin-top:14px;background:var(--soft);border-radius:14px;padding:14px 16px;font-weight:800;display:none}
+.result.show{display:block}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+th{background:var(--navy);color:#fff;padding:12px;text-align:right;font-family:Cairo}
+td{padding:11px 12px;border-top:1px solid var(--line)}
+tr:nth-child(even) td{background:var(--soft)}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 20px;margin-bottom:10px;box-shadow:var(--shadow)}
+summary{font-family:Cairo;font-weight:800;font-size:18px;padding:13px 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";float:left;color:var(--coral);font-weight:900}
+details[open] summary::after{content:"－"}
+details p,details li{color:var(--muted)}
+.faces{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.face{border:2px solid var(--line);background:var(--card);border-radius:18px;padding:14px 4px;font-size:34px;text-align:center;color:var(--ink)}
+.face small{display:block;font-size:15px;font-weight:900;font-family:Cairo}
+.face.on{border-color:var(--coral);background:#ffe9e9}
+body.dark .face.on{background:#5a2b33}
+.flip{perspective:800px;min-height:150px;cursor:pointer}
+.flipin{position:relative;width:100%;height:100%;min-height:150px;transition:transform .55s;transform-style:preserve-3d}
+.flip.flipped .flipin{transform:rotateY(180deg)}
+.side{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:18px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.front{background:linear-gradient(150deg,var(--navy),#0a5a6e);color:#fff}
+.front b{font-family:Cairo;font-size:21px;direction:ltr}
+.front span{color:#a9dde6;font-size:13px}
+.back{background:var(--card);border:1.5px solid var(--teal);transform:rotateY(180deg)}
+.back b{font-family:Cairo;font-size:19px;color:var(--teal)}
+.back p{color:var(--muted);margin:4px 0 0;font-size:14px}
+.opt{display:block;width:100%;text-align:right;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 16px;margin:8px 0;font-weight:700}
+.opt:hover{border-color:var(--teal)}
+.opt.right{border-color:var(--green);background:#e2f7ee;color:#0d5c3f}
+.opt.wrong{border-color:var(--coral);background:#ffe9e9;color:#8c2626}
+body.dark .opt.right{background:#0d3d2c;color:#b9f2d8}
+body.dark .opt.wrong{background:#4d2129;color:#ffc9c9}
+.progress{height:12px;background:var(--soft);border-radius:99px;overflow:hidden;margin:10px 0}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--cyan));border-radius:99px;transition:width .4s}
+.badge{text-align:center;opacity:.45;filter:grayscale(1)}
+.badge.got{opacity:1;filter:none;border-color:var(--gold)}
+.badge .em{font-size:42px}
+.warn{background:#fff4e0;border:1.5px solid var(--gold);border-radius:16px;padding:14px 18px;font-weight:700;color:#6b4e00;margin:14px 0}
+body.dark .warn{background:#3d3208;color:#ffe1a1}
+.danger{background:#ffe9e9;border-color:var(--coral);color:#8c2626}
+body.dark .danger{background:#4d2129;color:#ffc9c9}
+footer{margin-top:50px;background:var(--navy2);color:#cfeef2;padding:34px 0 calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer b{color:#fff;font-family:Cairo}
+@media(max-width:640px){.navlinks{display:none}.navin{justify-content:space-between}.ages{display:grid;grid-template-columns:1fr 1fr}.age{padding:9px 6px;font-size:14px}.stats{grid-template-columns:repeat(2,1fr)}.faces{grid-template-columns:repeat(3,1fr)}table{font-size:14px}th,td{padding:9px 8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap navin">
+<div class="logo"><i>♥</i> نبض صغير</div>
+<div class="navlinks">
+<a href="#growth">النمو</a><a href="#assessment">التقييم</a><a href="#nutrition">التغذية</a><a href="#newborn">حديث الولادة</a><a href="#vaccines">التطعيمات</a><a href="#calculators">الحاسبات</a><a href="#meds">الأدوية</a><a href="#diseases">الأمراض</a><a href="#firstaid">الإسعافات</a><a href="#case">دراسة حالة</a><a href="#quiz">الاختبار</a>
+</div>
+<button class="theme" id="themeBtn" aria-label="تبديل الوضع الليلي">🌙 ليلي</button>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<h1>نبض <span>صغير</span></h1>
+<p class="lead">مرجعك التفاعلي لتمريض الأطفال — العلامات الحيوية، النمو والتطور، التطعيمات، الحاسبات التمريضية وخطط الرعاية، كلها في مكان واحد وبأسلوب بسيط.</p>
+<div class="ages" id="ages"></div>
+<div class="stats">
+<div class="stat"><small>❤️ نبض القلب</small><b id="stHR"></b><span>نبضة / دقيقة</span></div>
+<div class="stat"><small>🫁 معدل التنفس</small><b id="stRR"></b><span>نفس / دقيقة</span></div>
+<div class="stat"><small>🩸 ضغط الدم</small><b id="stBP"></b><span>مم زئبق</span></div>
+<div class="stat"><small>⚖️ الوزن التقريبي</small><b id="stW"></b><span>كيلوجرام</span></div>
+</div>
+<div class="ecgbox"><small>تخطيط القلب — <span id="ecgLabel"></span></small>
+<svg class="ecg" viewBox="0 0 600 72" preserveAspectRatio="none" aria-hidden="true"><polyline id="ecgLine" points=""/></svg></div>
+<div class="warn" style="margin-top:18px">⚠️ تنبيه: هذه الصفحة تعليمية لطلاب التمريض ولا تغني عن البروتوكولات الرسمية أو إشراف الطبيب. تحقق دائمًا من الجرعات والقرارات السريرية من مصدر رسمي قبل التطبيق.</div>
+</div></header>
+
+<main class="wrap">
+<section id="index"><div class="sec-head"><div class="ic">🧭</div><div><h2>فهرس الأقسام</h2><p>اختر القسم الذي تريد مراجعته</p></div></div>
+<div class="index" id="indexGrid"></div></section>
+
+<section id="growth"><div class="sec-head"><div class="ic">🌱</div><div><h2>النمو والتطور حسب العمر</h2><p>أهم المعالم التطورية لكل مرحلة</p></div></div>
+<div class="grid" id="growthGrid"></div></section>
+
+<section id="assessment"><div class="sec-head coral"><div class="ic">🔺</div><div><h2>مثلث التقييم السريع</h2><p>التقييم البصري الأولي للطفل في ثوانٍ — PAT</p></div></div>
+<div class="grid">
+<div class="card"><span class="tag">المظهر العام</span><h3>👀 المظهر (Appearance)</h3><p>قيّم الوعي والتفاعل والنغمة العضلية والبكاء وقابلية التهدئة ونظرة العين. الطفل الخامل أو غير المستجيب علامة خطر.</p></div>
+<div class="card"><span class="tag">التنفس</span><h3>🫁 جهد التنفس (Work of Breathing)</h3><p>لاحظ سرعة التنفس، انكماش الصدر، اتساع فتحتي الأنف، الأصوات غير الطبيعية ووضعية الجسم.</p></div>
+<div class="card"><span class="tag">الدورة الدموية</span><h3>🩸 الدورة الدموية للجلد (Circulation)</h3><p>لون الجلد: شاحب، مزرقّ أو مرقّش؟ هذه علامات على ضعف التروية وتحتاج تدخلًا فوريًا.</p></div>
+</div>
+<div class="warn danger">🚨 إذا كان أي ضلع من المثلث غير طبيعي، فالطفل غير مستقر — ابدأ التقييم الأولي ABCDE واطلب المساعدة فورًا.</div></section>
+
+<section id="handling"><div class="sec-head"><div class="ic">🤲</div><div><h2>التعامل مع الطفل حسب العمر</h2><p>وقلق الانفصال ومراحله</p></div></div>
+<div class="grid2">
+<div class="card"><h3>أساليب التعامل لكل مرحلة</h3><ul>
+<li><b>الرضيع:</b> احمله قريبًا من الأم، واستخدم اللهاية أو الرضاعة للتهدئة، وافحصه على حضن الأم إن أمكن.</li>
+<li><b>الطفل الصغير:</b> اتركه يختار بين خيارين بسيطين، واستخدم اللعب والدمية للشرح، ولا تفصله عن أهله.</li>
+<li><b>ما قبل المدرسة:</b> اشرح بكلمات بسيطة وصادقة، وصحّح مخاوفه الخيالية، وامدح تعاونه.</li>
+<li><b>سن المدرسة:</b> اشرح السبب والخطوات، واحترم خصوصيته، واسمح له بالمشاركة في القرار.</li>
+<li><b>المراهق:</b> تحدث معه مباشرة، واحترم استقلاليته وسرية معلوماته.</li></ul></div>
+<div class="card"><h3>مراحل قلق الانفصال</h3><ul>
+<li><b>الاحتجاج:</b> بكاء وصراخ وبحث عن الأهل ورفض الغرباء.</li>
+<li><b>اليأس:</b> هدوء ظاهري مع حزن وانسحاب وقلة اهتمام باللعب والأكل.</li>
+<li><b>الانفصال/الإنكار:</b> يبدو متكيفًا لكنه يتجاهل الأهل عند عودتهم — علامة على تأثر نفسي عميق.</li></ul>
+<p>الوقاية: إشراك الأهل في الرعاية، الإقامة المشتركة (Rooming-in)، والحفاظ على روتين الطفل وأغراضه المألوفة.</p></div>
+</div></section>
+
+<section id="nutrition"><div class="sec-head coral"><div class="ic">🍼</div><div><h2>التغذية</h2><p>من الرضاعة الطبيعية إلى أكل الأسرة</p></div></div>
+<div class="tabs" id="nutTabs"></div>
+<div class="card" id="nutBody"></div></section>
+
+<section id="newborn"><div class="sec-head"><div class="ic">👶</div><div><h2>حديث الولادة ومقياس أبغار</h2><p>احسب درجة أبغار وراجع أساسيات العناية</p></div></div>
+<div class="grid2">
+<div class="card"><h3>حاسبة أبغار (Apgar)</h3><div id="apgarForm"></div>
+<button class="btn" id="apgarBtn">احسب الدرجة</button>
+<div class="result" id="apgarRes"></div></div>
+<div class="card"><h3>أساسيات العناية بحديث الولادة</h3><ul>
+<li>التجفيف والتدفئة فور الولادة ومنع انخفاض الحرارة.</li>
+<li>الملامسة الجلدية مع الأم وبدء الرضاعة خلال الساعة الأولى.</li>
+<li>العناية بالحبل السري: إبقاؤه نظيفًا وجافًا وملاحظة علامات الالتهاب.</li>
+<li>فيتامين K للوقاية من النزيف، وقطرة/مرهم العين حسب البروتوكول.</li>
+<li>ملاحظة اليرقان، والرضاعة، وعدد مرات التبول والتبرز.</li>
+<li>النوم على الظهر في سرير آمن خالٍ من الوسائد والألعاب.</li></ul></div>
+</div></section>
+
+<section id="vaccines"><div class="sec-head"><div class="ic">💉</div><div><h2>جدول التطعيمات المصري</h2><p>التطعيمات الإجبارية حسب العمر بالأشهر</p></div></div>
+<div style="overflow-x:auto"><table><thead><tr><th>العمر</th><th>التطعيمات</th></tr></thead><tbody id="vaxBody"></tbody></table></div>
+<div class="warn">📌 الجدول استرشادي تعليمي — راجع دائمًا أحدث جدول رسمي من وزارة الصحة والسكان المصرية قبل التطبيق.</div></section>
+
+<section id="infection"><div class="sec-head coral"><div class="ic">🧼</div><div><h2>مكافحة العدوى</h2><p>حماية الطفل والفريق الصحي</p></div></div>
+<div class="grid">
+<div class="card"><h3>🖐️ نظافة اليدين</h3><p>اللحظات الخمس: قبل لمس الطفل، قبل الإجراء المعقم، بعد التعرض لسوائل الجسم، بعد لمس الطفل، وبعد لمس محيطه. الغسل بالماء والصابون أو الكحول ٢٠–٣٠ ثانية.</p></div>
+<div class="card"><h3>🧤 الاحتياطات القياسية</h3><p>قفازات عند ملامسة سوائل الجسم، كمامة ونظارة عند خطر الرذاذ، والتخلص الآمن من الأدوات الحادة في حاوية مخصصة.</p></div>
+<div class="card"><h3>🛏️ العزل حسب نوع العدوى</h3><p>هوائي (الحصبة، السل)، رذاذي (النكاف، السعال الديكي)، وتلامسي (الإسهال المعدي، الجرب). التزم بلافتة العزل وتعليماتها.</p></div>
+</div></section>
+
+<section id="calculators"><div class="sec-head"><div class="ic">🧮</div><div><h2>الحاسبات التمريضية</h2><p>٦ حاسبات سريعة للجرعات والسوائل والتقييم</p></div></div>
+<div class="grid2" id="calcGrid"></div></section>
+
+<section id="meds"><div class="sec-head coral"><div class="ic">💊</div><div><h2>إعطاء الأدوية</h2><p>الحقوق الصحيحة وطرق الإعطاء</p></div></div>
+<div class="grid2">
+<div class="card"><h3>الحقوق الصحيحة لإعطاء الدواء</h3><ul>
+<li>الطفل الصحيح — تحقق من الاسم والسوار.</li>
+<li>الدواء الصحيح — قارن مع أمر الطبيب.</li>
+<li>الجرعة الصحيحة — احسب حسب الوزن بالكيلوجرام.</li>
+<li>الطريق الصحيح — فموي، وريدي، عضلي…</li>
+<li>الوقت الصحيح — والتوثيق الصحيح بعد الإعطاء.</li>
+<li>وسبب الإعطاء الصحيح وملاحظة الاستجابة والأعراض الجانبية.</li></ul></div>
+<div class="card"><h3>طرق الإعطاء عند الأطفال</h3><ul>
+<li><b>فموي:</b> الأفضل والأكثر أمانًا؛ استخدم سرنجة فموية للجرعات السائلة.</li>
+<li><b>وريدي:</b> للحالات الطارئة والأدوية التي لا تُمتص فمويًا.</li>
+<li><b>عضلي:</b> عضلة الفخذ الأمامية للرضع، والدالية للأكبر سنًا.</li>
+<li><b>شرجي:</b> عند القيء أو فقدان الوعي.</li>
+<li><b>استنشاقي:</b> البخاخات والنيبولايزر لأمراض الصدر.</li></ul></div>
+</div></section>
+
+<section id="pain"><div class="sec-head"><div class="ic">😖</div><div><h2>مقياس الألم بالوجوه</h2><p>اضغط على الوجه المناسب — من ٠ إلى ١٠</p></div></div>
+<div class="faces" id="faces"></div>
+<div class="result" id="painRes"></div></section>
+
+<section id="careplans"><div class="sec-head coral"><div class="ic">📋</div><div><h2>خطط الرعاية التمريضية</h2><p>٤ خطط جاهزة لأشهر الحالات</p></div></div>
+<div class="grid2" id="careGrid"></div></section>
+
+<section id="diseases"><div class="sec-head"><div class="ic">🩺</div><div><h2>الأمراض الشائعة عند الأطفال</h2><p>اضغط على المرض لعرض تفاصيله</p></div></div>
+<div id="diseaseList"></div></section>
+
+<section id="firstaid"><div class="sec-head coral"><div class="ic">🚑</div><div><h2>الإسعافات الأولية</h2><p>الإسعاف في مصر: ١٢٣</p></div></div>
+<div class="warn danger">🚨 في أي طارئ اتصل بالإسعاف فورًا على <b>١٢٣</b>، وابدأ الإسعافات الأولية أثناء انتظار المساعدة.</div>
+<div class="grid" id="aidGrid"></div></section>
+
+<section id="case"><div class="sec-head"><div class="ic">🧩</div><div><h2>دراسة حالة: ليلى</h2><p>٥ خطوات — مجموع الدرجات ١٠</p></div></div>
+<div class="card" id="caseBox"></div></section>
+
+<section id="parents"><div class="sec-head coral"><div class="ic">👨‍👩‍👧</div><div><h2>إرشادات للأهل</h2><p>بطاقات جاهزة للنسخ والمشاركة مع الأسرة</p></div></div>
+<div class="grid2" id="parentGrid"></div></section>
+
+<section id="vocab"><div class="sec-head"><div class="ic">🔤</div><div><h2>مصطلحات تمريض الأطفال</h2><p>اضغط على البطاقة لقلبها — ١٨ مصطلحًا</p></div></div>
+<div class="grid" id="vocabGrid"></div></section>
+
+<section id="quiz"><div class="sec-head coral"><div class="ic">🏆</div><div><h2>اختبر نفسك</h2><p>١٠ أسئلة مع تحليل النتيجة حسب التصنيف</p></div></div>
+<div class="card" id="quizBox"></div></section>
+
+<section id="badges"><div class="sec-head"><div class="ic">🎖️</div><div><h2>شارات الإنجاز</h2><p>أكمل الأنشطة لفتح الشارات الثماني</p></div></div>
+<div class="grid" id="badgeGrid"></div></section>
+</main>
+
+<footer><div class="wrap">
+<p><b>نبض صغير</b> — مرجع تعليمي لطلاب تمريض الأطفال.</p>
+<p>⚠️ المحتوى لأغراض تعليمية فقط ولا يغني عن البروتوكولات الرسمية أو استشارة الطبيب المختص. في الطوارئ اتصل بالإسعاف ١٢٣.</p>
+</div></footer>
+
+<script>
+var AR="٠١٢٣٤٥٦٧٨٩";
+function ar(x){return String(x).replace(/[0-9]/g,function(d){return AR[d]}).replace(/\./g,"٫")}
+function $(id){return document.getElementById(id)}
+var done={};
+function mark(k){done[k]=true;renderBadges()}
+
+/* theme */
+$("themeBtn").onclick=function(){var d=document.body.classList.toggle("dark");this.textContent=d?"☀️ نهاري":"🌙 ليلي"};
+
+/* ages + hero */
+var AGES=[
+{id:"newborn",name:"حديث الولادة",range:"٠–٢٨ يومًا",hr:"١٢٠–١٦٠",rr:"٣٠–٦٠",bp:"٦٠–٩٠ / ٢٠–٦٠",w:"٢٫٥–٤",bpm:140},
+{id:"infant",name:"الرضيع",range:"١–١٢ شهرًا",hr:"١٠٠–١٦٠",rr:"٣٠–٥٠",bp:"٧٠–١٠٠ / ٥٠–٦٥",w:"٤–١٠",bpm:130},
+{id:"toddler",name:"الطفل الصغير",range:"١–٣ سنوات",hr:"٩٠–١٥٠",rr:"٢٤–٤٠",bp:"٨٠–١١٠ / ٥٥–٧٥",w:"١٠–١٤",bpm:115},
+{id:"preschool",name:"ما قبل المدرسة",range:"٣–٥ سنوات",hr:"٨٠–١٤٠",rr:"٢٢–٣٤",bp:"٨٠–١١٠ / ٥٠–٧٥",w:"١٤–١٨",bpm:105},
+{id:"school",name:"سن المدرسة",range:"٦–١٢ سنة",hr:"٧٠–١٢٠",rr:"١٨–٣٠",bp:"٩٠–١٢٠ / ٥٥–٨٠",w:"٢٠–٤٠",bpm:90},
+{id:"adolescent",name:"المراهق",range:"١٣–١٨ سنة",hr:"٦٠–١٠٠",rr:"١٢–٢٠",bp:"١٠٠–١٣٠ / ٦٥–٨٥",w:"٤٠–٧٠",bpm:75}];
+var ecgTimer=null;
+function drawECG(bpm){
+ var line=$("ecgLine"),t0=Date.now();
+ if(ecgTimer)cancelAnimationFrame(ecgTimer);
+ function frame(){
+  var t=(Date.now()-t0)/1000,pts=[],beatsPerSec=bpm/60;
+  for(var x=0;x<=600;x+=4){
+   var phase=((x/600)*4 + t*beatsPerSec)%1,y=40;
+   if(phase>0.10&&phase<0.16)y=40-Math.sin((phase-0.10)/0.06*Math.PI)*7;
+   else if(phase>=0.20&&phase<0.23)y=40+(phase-0.20)/0.03*8;
+   else if(phase>=0.23&&phase<0.27)y=48-(phase-0.23)/0.04*44;
+   else if(phase>=0.27&&phase<0.31)y=4+(phase-0.27)/0.04*44;
+   else if(phase>=0.40&&phase<0.55)y=40-Math.sin((phase-0.40)/0.15*Math.PI)*11;
+   pts.push(x+","+y.toFixed(1));
+  }
+  line.setAttribute("points",pts.join(" "));
+  ecgTimer=requestAnimationFrame(frame);
+ }
+ frame();
+}
+function setAge(i){
+ var a=AGES[i];
+ document.querySelectorAll(".age").forEach(function(b,j){b.classList.toggle("on",j===i)});
+ $("stHR").textContent=a.hr;$("stRR").textContent=a.rr;$("stBP").textContent=a.bp;$("stW").textContent=a.w;
+ $("ecgLabel").textContent=a.name+" ("+a.range+") — نبض تقريبي "+ar(a.bpm)+" / دقيقة";
+ drawECG(a.bpm);
+}
+AGES.forEach(function(a,i){var b=document.createElement("button");b.className="age";b.textContent=a.name+" · "+a.range;b.onclick=function(){setAge(i);mark("ages")};$("ages").appendChild(b)});
+setAge(1);
+
+/* index */
+var INDEX=[["🌱","النمو والتطور","growth"],["🔺","التقييم السريع","assessment"],["🤲","التعامل مع الطفل","handling"],["🍼","التغذية","nutrition"],["👶","حديث الولادة","newborn"],["💉","التطعيمات","vaccines"],["🧼","مكافحة العدوى","infection"],["🧮","الحاسبات","calculators"],["💊","إعطاء الأدوية","meds"],["😖","مقياس الألم","pain"],["📋","خطط الرعاية","careplans"],["🩺","الأمراض الشائعة","diseases"],["🚑","الإسعافات الأولية","firstaid"],["🧩","دراسة حالة","case"],["👨‍👩‍👧","إرشادات الأهل","parents"],["🔤","المصطلحات","vocab"],["🏆","الاختبار","quiz"],["🎖️","الشارات","badges"]];
+INDEX.forEach(function(x){var a=document.createElement("a");a.href="#"+x[2];a.innerHTML="<span>"+x[0]+"</span>"+x[1];$("indexGrid").appendChild(a)});
+
+/* growth */
+var GROWTH=[
+["حديث الولادة","٠–٢٨ يومًا","منعكسات بدائية: المص، القبض، مورو. يركز على الوجوه القريبة ويرفع رأسه لحظيًا."],
+["الرضيع","١–١٢ شهرًا","يبتسم اجتماعيًا (٦–٨ أسابيع)، يجلس (٦ أشهر)، يحبو، يقف ويمشي (١٢ شهرًا)، ويقول كلمات أولى."],
+["الطفل الصغير","١–٣ سنوات","يمشي ويجري ويصعد الدرج، يبني برج مكعبات، جمل من كلمتين، ويبدأ التدريب على الحمام."],
+["ما قبل المدرسة","٣–٥ سنوات","يركب دراجة ثلاثية، يرسم شخصًا، لعب خيالي، أسئلة كثيرة، ويعدّ حتى ١٠."],
+["سن المدرسة","٦–١٢ سنة","مهارات حركية دقيقة، قراءة وكتابة، صداقات، فهم القواعد والسبب والنتيجة."],
+["المراهق","١٣–١٨ سنة","بلوغ وتغيرات جسدية، تفكير تجريدي، هوية واستقلالية، وتأثر بالأقران."]];
+GROWTH.forEach(function(g){var d=document.createElement("div");d.className="card";d.innerHTML='<span class="tag">'+g[1]+'</span><h3>'+g[0]+'</h3><p>'+g[2]+'</p>';$("growthGrid").appendChild(d)});
+
+/* nutrition tabs */
+var NUT=[
+["الرضاعة الطبيعية","<h3>الرضاعة الطبيعية الحصرية</h3><p>أول ٦ أشهر رضاعة طبيعية فقط دون ماء أو أعشاب. اللبأ (السرسوب) في الأيام الأولى غني بالأجسام المضادة. أرضعي عند الطلب ٨–١٢ مرة يوميًا، وتأكدي من الوضعية الصحيحة وزيادة الوزن.</p>"],
+["الأغذية التكميلية","<h3>بدء الأكل من ٦ أشهر</h3><p>ابدئي بأطعمة مهروسة غنية بالحديد (خضار، فواكه، حبوب مدعمة) مع استمرار الرضاعة حتى سنتين أو أكثر. قدّمي نوعًا جديدًا كل ٣ أيام ولاحظي الحساسية، وتجنبي العسل قبل عمر سنة والملح والسكر.</p>"],
+["طفل ما قبل المدرسة","<h3>من ٣ إلى ٥ سنوات</h3><p>وجبات صغيرة متكررة متنوعة: بروتين، خضار وفواكه، حبوب كاملة وألبان. تجنبي الأطعمة الخانقة (المكسرات الكاملة، العنب الكامل) وقللي العصائر والحلويات.</p>"],
+["سن المدرسة والمراهق","<h3>من ٦ سنوات فأكثر</h3><p>فطور صحي، كالسيوم وحديد كافيان خاصة للمراهقات، ماء بدل المشروبات الغازية، ونشاط بدني يومي ٦٠ دقيقة. راقبي مؤشر كتلة الجسم وعلامات اضطرابات الأكل عند المراهقين.</p>"]];
+NUT.forEach(function(n,i){var b=document.createElement("button");b.className="tab"+(i===0?" on":"");b.textContent=n[0];b.onclick=function(){document.querySelectorAll("#nutTabs .tab").forEach(function(x){x.classList.remove("on")});b.classList.add("on");$("nutBody").innerHTML=n[1]};$("nutTabs").appendChild(b)});
+$("nutBody").innerHTML=NUT[0][1];
+
+/* apgar */
+var APGAR=[["المظهر (لون الجلد)",["أزرق/شاحب بالكامل","الجسم وردي والأطراف زرقاء","وردي بالكامل"]],
+["النبض",["لا يوجد نبض","أقل من ١٠٠ / دقيقة","١٠٠ فأكثر / دقيقة"]],
+["الاستجابة للتنبيه",["لا استجابة","تكشيرة أو حركة بسيطة","بكاء وسحب قوي"]],
+["النغمة العضلية",["مرتخٍ تمامًا","انثناء بسيط للأطراف","حركة نشيطة"]],
+["جهد التنفس",["لا يتنفس","بطيء/غير منتظم","بكاء قوي ومنتظم"]]];
+APGAR.forEach(function(a,i){var d=document.createElement("div");d.innerHTML="<label>"+a[0]+"</label>";var s=document.createElement("select");s.id="ap"+i;a[1].forEach(function(o,j){var op=document.createElement("option");op.value=j;op.textContent=ar(j)+" — "+o;s.appendChild(op)});d.appendChild(s);$("apgarForm").appendChild(d)});
+$("apgarBtn").onclick=function(){var t=0;for(var i=0;i<5;i++)t+=+$( "ap"+i).value;var msg=t>=7?"حالة مطمئنة — رعاية روتينية وملاحظة.":t>=4?"يحتاج تنبيهًا وأكسجين وملاحظة دقيقة وإعادة التقييم.":"حالة حرجة — إنعاش فوري وطلب فريق حديثي الولادة.";var r=$("apgarRes");r.textContent="درجة أبغار: "+ar(t)+" من ١٠ — "+msg;r.classList.add("show");mark("apgar")};
+
+/* vaccines */
+var VAX=[["عند الولادة","الدرن (BCG) + الالتهاب الكبدي B (الجرعة الصفرية) + شلل الأطفال الفموي (الجرعة الصفرية)"],
+["شهران","الخماسي (الدفتيريا، التيتانوس، السعال الديكي، الكبدي B، الهيموفيلس) + شلل الأطفال + الروتا + المكورات الرئوية*"],
+["٤ أشهر","الخماسي (الثانية) + شلل الأطفال + الروتا + المكورات الرئوية*"],
+["٦ أشهر","الخماسي (الثالثة) + شلل الأطفال + الروتا"],
+["٩ أشهر","شلل الأطفال + فيتامين أ"],
+["١٢ شهرًا","الحصبة والنكاف والحصبة الألمانية (MMR) + شلل الأطفال"],
+["١٨ شهرًا","المنشطة: الثلاثي البكتيري + MMR (الثانية) + شلل الأطفال + فيتامين أ"]];
+VAX.forEach(function(v){var tr=document.createElement("tr");tr.innerHTML="<td><b>"+v[0]+"</b></td><td>"+v[1]+"</td>";$("vaxBody").appendChild(tr)});
+
+/* calculators */
+function calcCard(title,desc,fields,btn,fn){
+ var d=document.createElement("div");d.className="card";d.innerHTML="<h3>"+title+"</h3><p>"+desc+"</p>";
+ fields.forEach(function(f){var l=document.createElement("label");l.textContent=f[1];d.appendChild(l);
+  if(f[2]){var s=document.createElement("select");s.id=f[0];f[2].forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];s.appendChild(op)});d.appendChild(s)}
+  else{var inp=document.createElement("input");inp.id=f[0];inp.type="number";inp.inputMode="decimal";inp.placeholder=f[3]||"";d.appendChild(inp)}});
+ var b=document.createElement("button");b.className="btn teal";b.textContent=btn;
+ var r=document.createElement("div");r.className="result";
+ b.onclick=function(){var out=fn();r.innerHTML=out;r.classList.add("show");mark("calc")};
+ d.appendChild(b);d.appendChild(r);$("calcGrid").appendChild(d);
+}
+function val(id){return parseFloat($(id).value)}
+calcCard("💊 جرعة الدواء حسب الوزن","باراسيتامول ١٠–١٥ مجم/كجم كل ٤–٦ ساعات، وإيبوبروفين ٥–١٠ مجم/كجم كل ٦–٨ ساعات (من ٦ أشهر).",
+[["doseW","وزن الطفل (كجم)",null,"مثال: ١٢"],["doseDrug","الدواء",[["p","باراسيتامول"],["i","إيبوبروفين"]]]],"احسب الجرعة",
+function(){var w=val("doseW");if(!w||w<=0)return"أدخل وزنًا صحيحًا بالكيلوجرام.";if($("doseDrug").value==="p")return"الجرعة الواحدة: "+ar(Math.round(w*10))+"–"+ar(Math.round(w*15))+" مجم، بحد أقصى ٤ جرعات يوميًا. لا تتجاوز ٦٠ مجم/كجم/يوم.";return"الجرعة الواحدة: "+ar(Math.round(w*5))+"–"+ar(Math.round(w*10))+" مجم، بحد أقصى ٤ جرعات يوميًا، ويُعطى بعد الأكل."});
+calcCard("💧 سوائل الصيانة (هوليداي–سيغار)","١٠٠ مل/كجم لأول ١٠ كجم + ٥٠ مل/كجم للـ١٠ التالية + ٢٠ مل/كجم لما زاد.",
+[["fluidW","وزن الطفل (كجم)",null,"مثال: ١٥"]],"احسب السوائل",
+function(){var w=val("fluidW");if(!w||w<=0)return"أدخل وزنًا صحيحًا.";var t=Math.min(w,10)*100+Math.min(Math.max(w-10,0),10)*50+Math.max(w-20,0)*20;return"احتياج ٢٤ ساعة: "+ar(Math.round(t))+" مل — أي "+ar((t/24).toFixed(1))+" مل/ساعة."});
+calcCard("🧂 محلول معالجة الجفاف (ORS)","في الجفاف البسيط إلى المتوسط: ٧٥ مل/كجم خلال ٤ ساعات.",
+[["orsW","وزن الطفل (كجم)",null,"مثال: ١٠"]],"احسب الكمية",
+function(){var w=val("orsW");if(!w||w<=0)return"أدخل وزنًا صحيحًا.";return"الكمية خلال ٤ ساعات: "+ar(Math.round(w*75))+" مل، تُعطى بملعقة صغيرة كل دقيقة إلى دقيقتين، مع الاستمرار في الرضاعة."});
+calcCard("🌡️ تحويل الحرارة","حوّل بين الدرجة المئوية والفهرنهايت.",
+[["tempV","قيمة الحرارة",null,"مثال: ٣٨٫٥"],["tempFrom","من",[["c","مئوية °C"],["f","فهرنهايت °F"]]]],"حوّل",
+function(){var v=val("tempV");if(isNaN(v))return"أدخل قيمة الحرارة.";if($("tempFrom").value==="c")return ar(v)+"° مئوية = "+ar((v*9/5+32).toFixed(1))+"° فهرنهايت.";return ar(v)+"° فهرنهايت = "+ar(((v-32)*5/9).toFixed(1))+"° مئوية."});
+calcCard("🏜️ تقييم الجفاف","اختر العلامة الأقرب لحالة الطفل.",
+[["deh","العلامات الظاهرة",[["0","نشيط، عيون طبيعية، يشرب طبيعيًا"],["1","عطشان، عيون غائرة قليلًا، جلد يعود ببطء"],["2","خامل، لا يستطيع الشرب، عيون غائرة جدًا، جلد يعود ببطء شديد"]]]],"قيّم الحالة",
+function(){var v=$("deh").value;if(v==="0")return"لا جفاف واضح — سوائل منزلية وملاحظة، ومراجعة عند استمرار الإسهال.";if(v==="1")return"جفاف بسيط إلى متوسط — محلول معالجة الجفاف ٧٥ مل/كجم خلال ٤ ساعات وإعادة التقييم.";return"جفاف شديد — حالة طارئة: سوائل وريدية فورية حسب البروتوكول وطلب الطبيب فورًا."});
+calcCard("⚖️ تقدير الوزن من العمر","للأطفال ١–١٠ سنوات: الوزن (كجم) = ٢ × العمر بالسنوات + ٨.",
+[["estAge","العمر بالسنوات",null,"مثال: ٥"]],"قدّر الوزن",
+function(){var a=val("estAge");if(!a||a<1||a>10)return"هذه المعادلة للأعمار من سنة إلى ١٠ سنوات.";return"الوزن التقديري: "+ar(2*a+8)+" كجم تقريبًا (للحالات الطارئة عند تعذر الوزن الفعلي)."});
+
+/* pain */
+var FACES=[["😀",0,"لا ألم"],["🙂",2,"ألم بسيط"],["😐",4,"ألم متوسط"],["😟",6,"ألم شديد"],["😣",8,"ألم شديد جدًا"],["😭",10,"أسوأ ألم"]];
+FACES.forEach(function(f){var b=document.createElement("button");b.className="face";b.innerHTML=f[0]+"<small>"+ar(f[1])+"</small>";b.onclick=function(){document.querySelectorAll(".face").forEach(function(x){x.classList.remove("on")});b.classList.add("on");var r=$("painRes");r.textContent="درجة الألم: "+ar(f[1])+" من ١٠ — "+f[2]+". "+(f[1]===0?"لا حاجة لمسكن، تابع الملاحظة.":f[1]<=4?"وسائل غير دوائية ومسكن بسيط حسب الأمر.":"مسكن حسب أمر الطبيب وإعادة تقييم الألم بعد التدخل.");r.classList.add("show");mark("pain")};$("faces").appendChild(b)});
+
+/* care plans */
+var CARE=[
+["نقص حجم السوائل — إسهال وجفاف","التشخيص: نقص حجم السوائل مرتبط بفقدان السوائل من الإسهال.","قياس العلامات الحيوية والوزن اليومي، تسجيل الداخل والخارج بدقة، إعطاء محلول الجفاف أو السوائل الوريدية حسب الأمر، ملاحظة مرونة الجلد والأغشية المخاطية وكمية البول."],
+["ارتفاع الحرارة","التشخيص: ارتفاع حرارة الجسم مرتبط بالعدوى.","قياس الحرارة دوريًا، تخفيف الملابس، كمادات فاترة، تشجيع السوائل، إعطاء خافض الحرارة بالجرعة المحسوبة حسب الوزن، وملاحظة علامات التشنج الحراري."],
+["ضيق التنفس — التهاب رئوي","التشخيص: ضعف تبادل الغازات مرتبط بالتهاب الرئة.","رفع رأس السرير، قياس تشبع الأكسجين، إعطاء الأكسجين والمضاد الحيوي حسب الأمر، تشجيع السعال والتنفس العميق، وملاحظة انكماش الصدر واتساع الأنف."],
+["القلق — دخول المستشفى","التشخيص: قلق الطفل والأسرة مرتبط بالانفصال والبيئة الجديدة.","إشراك الأهل في الرعاية، شرح الإجراءات بلعب وتمثيل، الحفاظ على الروتين والألعاب المألوفة، وتشجيع التعبير عن المشاعر بالرسم واللعب."]];
+CARE.forEach(function(c){var d=document.createElement("div");d.className="card";d.innerHTML='<span class="tag">خطة رعاية</span><h3>'+c[0]+'</h3><p><b>'+c[1]+'</b></p><p>'+c[2]+'</p>';$("careGrid").appendChild(d)});
+
+/* diseases */
+var DIS=[
+["النزلة المعوية والجفاف","إسهال وقيء قد يؤديان لجفاف خطير خاصة عند الرضع.","محلول معالجة الجفاف، استمرار الرضاعة والأكل، زنك حسب البروتوكول، ومراجعة فورية عند قلة البول أو الخمول أو دم في البراز."],
+["الالتهاب الرئوي","سعال وحرارة وسرعة تنفس وانكماش صدر.","مضاد حيوي حسب الأمر، أكسجين عند الحاجة، خافض حرارة، وملاحظة تشبع الأكسجين وجهد التنفس."],
+["الربو الشعبي","صفير وضيق تنفس وسعال ليلي متكرر.","بخاخات موسعة للشعب، كورتيزون حسب الأمر، تعليم الأسرة استخدام البخاخ والفاصل (Spacer) وتجنب المثيرات."],
+["التهاب السحايا","حرارة وقيء وتيبس رقبة وطفح، وعند الرضع انتفاخ اليافوخ وخمول.","حالة طارئة: مضاد حيوي وريدي فورًا حسب الأمر، ملاحظة الوعي والتشنجات، وعزل رذاذي عند الحاجة."],
+["الحمى الروماتيزمية","بعد التهاب لوزتين عقدي: ألم مفاصل متنقل والتهاب قلب.","راحة، مضاد حيوي وبنسلين وقائي طويل المدى، ملاحظة علامات فشل القلب، وتعليم الأسرة الالتزام بالحقنة الشهرية."],
+["السكري من النوع الأول","عطش وتبول كثير ونقص وزن، وقد يحدث حماض كيتوني.","أنسولين حسب الأمر، قياس سكر الدم والكيتونات، تعليم الحقن وحساب الكربوهيدرات والتعامل مع هبوط السكر."]];
+DIS.forEach(function(x){var d=document.createElement("details");d.innerHTML="<summary>"+x[0]+"</summary><p><b>العلامات:</b> "+x[1]+"</p><p><b>الرعاية التمريضية:</b> "+x[2]+"</p>";$("diseaseList").appendChild(d)});
+
+/* first aid */
+var AID=[
+["الاختناق بجسم غريب","للرضيع: ٥ ضربات ظهر و٥ ضغطات صدر. للطفل الأكبر: مناورة هيمليك. اتصل بـ١٢٣ إذا لم يخرج الجسم أو فقد الوعي."],
+["الحروق","برّد بماء جارٍ فاتر ٢٠ دقيقة، لا تضع ثلجًا أو معجونًا، غطِّ بشاش نظيف وتوجه للمستشفى."],
+["التشنجات","احمِ الطفل من الإصابة، ضعه على جانبه، لا تضع شيئًا في فمه، احسب مدة التشنج واتصل بـ١٢٣."],
+["النزيف","اضغط مباشرة بشاش نظيف وارفع العضو، ولا تنزع الشاش المشبع بل أضف فوقه، واتصل بالإسعاف."],
+["التسمم","لا تُحدث القيء، احتفظ بالعبوة، واتصل بالإسعاف ١٢٣ أو مركز السموم فورًا."],
+["الإنعاش القلبي للطفل","تأكد من الاستجابة والتنفس، اتصل بـ١٢٣، واضغط منتصف الصدر بعمق ثلث سمك الصدر بمعدل ١٠٠–١٢٠ ضغطة/دقيقة."]];
+AID.forEach(function(a){var d=document.createElement("div");d.className="card";d.innerHTML="<h3>"+a[0]+"</h3><p>"+a[1]+"</p>";$("aidGrid").appendChild(d)});
+
+/* case study */
+var CASE=[
+{q:"ليلى، عمرها سنتان، وصلت الطوارئ بإسهال وقيء منذ يومين. عيناها غائرتان، عطشانة وتشرب بنهم، وجلد بطنها يعود ببطء. ما تقييمك؟",opts:["لا يوجد جفاف","جفاف بسيط إلى متوسط","جفاف شديد مع صدمة"],right:1,why:"العيون الغائرة والعطش وبطء عودة الجلد = جفاف بسيط إلى متوسط."},
+{q:"ما أول إجراء تمريضي؟",opts:["إعطاء مضاد حيوي فورًا","بدء محلول معالجة الجفاف بالفم وملاحظة العلامات الحيوية","منع الأكل والشرب تمامًا"],right:1,why:"تعويض السوائل بالفم هو الأساس في الجفاف البسيط إلى المتوسط."},
+{q:"وزن ليلى ١١ كجم. كم كمية محلول الجفاف خلال ٤ ساعات؟",opts:["٢٥٠ مل","٨٢٥ مل (٧٥ مل/كجم)","٢٠٠٠ مل"],right:1,why:"٧٥ × ١١ = ٨٢٥ مل خلال ٤ ساعات."},
+{q:"بعد ٤ ساعات أصبحت ليلى نشيطة وعيناها طبيعيتين. ما الخطوة التالية؟",opts:["الخروج مع تعليم الأم علامات الخطر واستمرار السوائل والزنك","حجزها أسبوعًا دون سبب","إيقاف كل السوائل"],right:0,why:"تحسن الجفاف يسمح بالخروج مع تعليم الأسرة والمتابعة."},
+{q:"ما علامة الخطر التي تستدعي العودة فورًا؟",opts:["لعب الطفلة بنشاط","قيء متكرر وخمول وقلة بول","شهية جيدة"],right:1,why:"الخمول وقلة البول والقيء المتكرر علامات تدهور تستدعي العودة فورًا."}];
+var caseStep=0,caseScore=0;
+function renderCase(){
+ var box=$("caseBox");
+ if(caseStep>=CASE.length){
+  box.innerHTML="<h3>انتهت دراسة الحالة 🎉</h3><p>درجتك: <b>"+ar(caseScore)+" من ١٠</b> — "+(caseScore>=8?"ممتاز! تفكير سريري سليم.":caseScore>=5?"جيد، راجع خطوات تعويض السوائل.":"راجع قسم الجفاف والحاسبات ثم أعد المحاولة.")+"</p>";
+  var b=document.createElement("button");b.className="btn teal";b.textContent="إعادة الحالة";b.onclick=function(){caseStep=0;caseScore=0;renderCase()};box.appendChild(b);
+  mark("case");return;
+ }
+ var c=CASE[caseStep];
+ box.innerHTML="<span class='tag'>الخطوة "+ar(caseStep+1)+" من ٥ — الدرجة حتى الآن "+ar(caseScore)+" / ١٠</span><h3>"+c.q+"</h3>";
+ c.opts.forEach(function(o,i){var b=document.createElement("button");b.className="opt";b.textContent=o;b.onclick=function(){
+   var all=box.querySelectorAll(".opt");all.forEach(function(x){x.disabled=true});
+   if(i===c.right){b.classList.add("right");caseScore+=2}else{b.classList.add("wrong");all[c.right].classList.add("right")}
+   var p=document.createElement("p");p.innerHTML="<b>التفسير:</b> "+c.why;box.appendChild(p);
+   var n=document.createElement("button");n.className="btn";n.textContent=caseStep===4?"عرض النتيجة":"الخطوة التالية";n.onclick=function(){caseStep++;renderCase()};box.appendChild(n);
+ };box.appendChild(b)});
+}
+renderCase();
+
+/* parents */
+var PARENTS=[
+["خفض الحرارة في البيت","خففوا ملابس الطفل، وشجعوه على شرب السوائل، وأعطوا خافض الحرارة بالجرعة حسب الوزن كما وصف الطبيب. راجعوا الطبيب فورًا إذا كان عمره أقل من ٣ أشهر أو ظهر خمول أو طفح أو صعوبة تنفس."],
+["التعامل مع الإسهال","استمروا في الرضاعة والأكل، وأعطوا محلول معالجة الجفاف بعد كل مرة إسهال. راجعوا فورًا عند قلة البول، أو العيون الغائرة، أو الخمول، أو وجود دم في البراز."],
+["نوم آمن للرضيع","ضعوا الرضيع على ظهره في سريره الخاص، دون وسائد أو ألعاب أو أغطية فضفاضة، وفي غرفة الوالدين خلال الأشهر الأولى."],
+["بعد التطعيم","قد تظهر حرارة بسيطة واحمرار مكان الحقن ليوم أو يومين. كمادات باردة وخافض حرارة عند الحاجة، وراجعوا الوحدة الصحية عند حرارة عالية أو بكاء غير معتاد."]];
+PARENTS.forEach(function(p){var d=document.createElement("div");d.className="card";d.innerHTML="<h3>"+p[0]+"</h3><p>"+p[1]+"</p>";var b=document.createElement("button");b.className="btn teal";b.textContent="📋 نسخ الإرشادات";b.onclick=function(){var txt=p[0]+": "+p[1];if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){b.textContent="✅ تم النسخ";mark("copy")},function(){b.textContent="انسخ يدويًا من البطاقة"})}else{b.textContent="انسخ يدويًا من البطاقة"}};d.appendChild(b);$("parentGrid").appendChild(d)});
+
+/* vocab */
+var VOCAB=[["Apgar Score","درجة أبغار","تقييم حديث الولادة عند دقيقة و٥ دقائق"],
+["Dehydration","الجفاف","نقص سوائل الجسم"],
+["Fontanelle","اليافوخ","الفتحة اللينة في رأس الرضيع"],
+["Jaundice","اليرقان","اصفرار الجلد والعينين"],
+["Febrile Seizure","التشنج الحراري","تشنج مصاحب لارتفاع الحرارة"],
+["Immunization","التطعيم","إعطاء لقاح للوقاية من مرض"],
+["Weaning","الفطام التدريجي","إدخال أغذية تكميلية مع الرضاعة"],
+["Colic","المغص","بكاء متكرر بسبب ألم البطن"],
+["Cyanosis","الازرقاق","ازرقاق الجلد لنقص الأكسجين"],
+["Tachypnea","سرعة التنفس","تنفس أسرع من الطبيعي للعمر"],
+["Bradycardia","بطء النبض","نبض أبطأ من الطبيعي للعمر"],
+["ORS","محلول معالجة الجفاف","محلول أملاح وسكر لتعويض السوائل"],
+["Rooming-in","الإقامة المشتركة","بقاء الأم مع طفلها بالمستشفى"],
+["Separation Anxiety","قلق الانفصال","خوف الطفل من الابتعاد عن أهله"],
+["Growth Chart","منحنى النمو","رسم متابعة الوزن والطول"],
+["Auscultation","التسمع","الفحص بالسماعة الطبية"],
+["Intravenous (IV)","وريدي","إعطاء عبر الوريد"],
+["Nebulizer","جهاز الاستنشاق","تحويل الدواء لرذاذ يُستنشق"]];
+VOCAB.forEach(function(v){var d=document.createElement("div");d.className="flip";d.setAttribute("role","button");d.setAttribute("tabindex","0");d.innerHTML='<div class="flipin"><div class="side front"><b>'+v[0]+'</b><span>اضغط للقلب</span></div><div class="side back"><b>'+v[1]+'</b><p>'+v[2]+'</p></div></div>';function flip(){d.classList.toggle("flipped");mark("vocab")}d.onclick=flip;d.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}};$("vocabGrid").appendChild(d)});
+
+/* quiz */
+var QUIZ=[
+{cat:"العلامات الحيوية",q:"معدل نبض حديث الولادة الطبيعي؟",opts:["٦٠–١٠٠","١٢٠–١٦٠","٤٠–٦٠"],right:1},
+{cat:"العلامات الحيوية",q:"معدل تنفس الرضيع الطبيعي؟",opts:["١٢–٢٠","٣٠–٥٠","٦٠–٨٠"],right:1},
+{cat:"التغذية",q:"الرضاعة الطبيعية الحصرية حتى عمر؟",opts:["٣ أشهر","٦ أشهر","سنة كاملة دون أكل"],right:1},
+{cat:"التغذية",q:"يُمنع العسل قبل عمر؟",opts:["٦ أشهر","سنة","سنتين"],right:1},
+{cat:"التطعيمات",q:"تطعيم الدرن BCG يُعطى؟",opts:["عند الولادة","عند ٩ أشهر","عند ١٨ شهرًا"],right:0},
+{cat:"التطعيمات",q:"تطعيم MMR الأول عند عمر؟",opts:["شهران","٦ أشهر","١٢ شهرًا"],right:2},
+{cat:"الحاسبات",q:"جرعة الباراسيتامول للطفل؟",opts:["١–٢ مجم/كجم","١٠–١٥ مجم/كجم","٥٠ مجم/كجم"],right:1},
+{cat:"الحاسبات",q:"وزن طفل عمره ٥ سنوات تقديريًا (٢×العمر+٨)؟",opts:["١٢ كجم","١٨ كجم","٢٥ كجم"],right:1},
+{cat:"الطوارئ",q:"رقم الإسعاف في مصر؟",opts:["١٢٢","١٢٣","١٨٠"],right:1},
+{cat:"الطوارئ",q:"أول خطوة عند تشنج الطفل؟",opts:["وضع ملعقة في فمه","حمايته من الإصابة ووضعه على جانبه","رش ماء بارد على وجهه"],right:1}];
+var qStep=0,qScore=0,qCats={};
+function renderQuiz(){
+ var box=$("quizBox");
+ if(qStep>=QUIZ.length){
+  var html="<h3>نتيجتك: "+ar(qScore)+" من ١٠ 🎉</h3>";
+  Object.keys(qCats).forEach(function(c){var s=qCats[c];html+="<p><b>"+c+":</b> "+ar(s.got)+" من "+ar(s.total)+"</p><div class='progress'><i style='width:"+(s.got/s.total*100)+"%'></i></div>"});
+  html+="<p>"+(qScore>=8?"ممتاز! أنت جاهز للامتحان.":qScore>=5?"جيد — راجع التصنيفات الأضعف أعلاه.":"راجع الأقسام ثم أعد الاختبار.")+"</p>";
+  box.innerHTML=html;
+  var b=document.createElement("button");b.className="btn teal";b.textContent="إعادة الاختبار";b.onclick=function(){qStep=0;qScore=0;qCats={};renderQuiz()};box.appendChild(b);
+  mark("quiz");if(qScore>=8)mark("quiz8");return;
+ }
+ var q=QUIZ[qStep];
+ box.innerHTML="<span class='tag'>"+q.cat+" — السؤال "+ar(qStep+1)+" من ١٠</span><div class='progress'><i style='width:"+(qStep*10)+"%'></i></div><h3>"+q.q+"</h3>";
+ q.opts.forEach(function(o,i){var b=document.createElement("button");b.className="opt";b.textContent=o;b.onclick=function(){
+  if(!qCats[q.cat])qCats[q.cat]={got:0,total:0};qCats[q.cat].total++;
+  var all=box.querySelectorAll(".opt");all.forEach(function(x){x.disabled=true});
+  if(i===q.right){b.classList.add("right");qScore++;qCats[q.cat].got++}else{b.classList.add("wrong");all[q.right].classList.add("right")}
+  var n=document.createElement("button");n.className="btn";n.textContent=qStep===9?"عرض النتيجة":"السؤال التالي";n.onclick=function(){qStep++;renderQuiz()};box.appendChild(n);
+ };box.appendChild(b)});
+}
+renderQuiz();
+
+/* badges */
+var BADGES=[["ages","🫀","مستكشف النبض","غيّر الفئة العمرية في الأعلى"],["apgar","👶","خبير أبغار","احسب درجة أبغار"],["calc","🧮","حاسب الجرعات","استخدم أي حاسبة تمريضية"],["pain","😊","قارئ الألم","قيّم الألم بمقياس الوجوه"],["case","🧩","المحقق السريري","أنهِ دراسة حالة ليلى"],["copy","👨‍👩‍👧","صديق الأسرة","انسخ بطاقة إرشادات للأهل"],["vocab","🔤","جامع المصطلحات","اقلب بطاقة مصطلح"],["quiz8","🏆","نجم الاختبار","احصل على ٨ من ١٠ فأكثر"]];
+function renderBadges(){
+ var g=$("badgeGrid");g.innerHTML="";
+ BADGES.forEach(function(b){var d=document.createElement("div");d.className="card badge"+(done[b[0]]?" got":"");d.innerHTML='<div class="em">'+b[1]+'</div><h3>'+b[2]+'</h3><p>'+b[3]+(done[b[0]]?" — تم فتحها ✅":"")+'</p>';g.appendChild(d)});
+}
+renderBadges();
+</script>
+</body>
+</html>
